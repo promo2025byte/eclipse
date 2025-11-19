@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros - Eclipse Cafetería</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:400,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Great+Vibes" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #78d5ef;
+      --secondary-color: #f96d00;
+      --dark-color: #1a1a1a;
+      --light-color: #f8f9fa;
+    }
+
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a1a1a !important;
+      padding: 1rem 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color) !important;
+    }
+
+    .navbar-brand small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--secondary-color);
+      margin-top: -5px;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      margin: 0 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      height: 400px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumbs {
+      font-size: 1rem;
+      color: #ddd;
+    }
+
+    .breadcrumbs a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 4rem 0;
+    }
+
+    .about-content {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-image {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .section-heading {
+      margin-bottom: 2rem;
+    }
+
+    .section-heading .subheading {
+      display: inline-block;
+      color: var(--primary-color);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .section-heading h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    .about-text p {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-features {
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-item .icon {
+      font-size: 1.5rem;
+      color: var(--secondary-color);
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+    }
+
+    .feature-item h4 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .feature-item p {
+      margin: 0;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-content {
+        flex-direction: column;
+      }
+
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .section-heading h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Cafetería<small>Eclipse</small></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+          <li class="nav-item"><a href="menu.html" class="nav-link">Menú</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link">Servicios</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link active">Nosotros</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="background-image: url(images/fondo_99.jpeg);">
+    <div class="hero-content">
+      <h1>Sobre nosotros</h1>
+      <p class="breadcrumbs"><a href="index.html">Inicio</a> / Nosotros</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-image">
+          <img src="images/perrito_88.jpg" alt="Sobre Eclipse Cafetería">
+        </div>
+        <div class="about-text">
+          <div class="section-heading">
+            <span class="subheading">Descubrir</span>
+            <h2>Nuestra historia</h2>
+          </div>
+          
+          <p>
+            Eclipse Cafetería nace de la pasión por el café de calidad y la buena comida. Desde nuestros inicios, nos hemos comprometido a ofrecer a nuestros clientes una experiencia única y memorable.
+          </p>
+
+          <p>
+            Nuestro equipo está compuesto por profesionales dedicados que aman lo que hacen. Cada taza de café, cada plato que servimos, es preparado con cuidado y atención al detalle.
+          </p>
+
+          <p>
+            Creemos que un buen café no es solo una bebida, es un momento para disfrutar, para conectar con otros y para encontrar inspiración en los pequeños detalles de la vida.
+          </p>
+
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="icon"><i class="fas fa-check-circle"></i></div>
+              <div>
+                <h4>Ingredientes de Calidad</h4>
+                <p>Seleccionamos cuidadosamente cada ingrediente para garantizar la mejor experiencia.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="icon"><i class="fas fa-check-circle"></i></div>
+              <div>
+                <h4>Preparación Artesanal</h4>
+                <p>Cada producto es preparado de forma artesanal por nuestro equipo de expertos.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="icon"><i class="fas fa-check-circle"></i></div>
+              <div>
+                <h4>Ambiente Acogedor</h4>
+                <p>Nuestro local está diseñado para brindarte un espacio cálido y confortable.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eclipse - Cafetería</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:400,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Great+Vibes" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary-color: #78d5ef;
+      --secondary-color: #f96d00;
+      --dark-color: #1a1a1a;
+      --light-color: #f8f9fa;
+    }
+
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1a1a1a !important;
+      padding: 1rem 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color) !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .navbar-brand img {
+      height: 45px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .navbar-brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .navbar-brand small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--secondary-color);
+      margin-top: -5px;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      margin: 0 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    /* Hero Slider */
+    .hero-section {
+      height: 600px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content .subheading {
+      display: inline-block;
+      color: var(--primary-color);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-logo-container {
+      margin: 2rem 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-logo {
+      height: 250px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    }
+
+    .btn-hero {
+      background-color: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 12px 30px;
+      font-weight: 600;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-hero:hover {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+      color: white;
+    }
+
+    /* Intro Section */
+    .intro-section {
+      background-color: #f8f9fa;
+      padding: 3rem 0;
+    }
+
+    .info-box {
+      text-align: center;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-box .icon {
+      font-size: 3rem;
+      color: var(--secondary-color);
+      margin-bottom: 1rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-box p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .booking-form {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+    }
+
+    .booking-form h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+    }
+
+    .form-control {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(120, 213, 239, 0.25);
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 4rem 0;
+      background-color: white;
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .service-card .icon {
+      font-size: 3rem;
+      color: var(--secondary-color);
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Counter Section */
+    .counter-section {
+      background-size: cover;
+      background-position: center;
+      padding: 4rem 0;
+      position: relative;
+      color: white;
+    }
+
+    .counter-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .counter-item {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .counter-item .icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .counter-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .counter-label {
+      font-size: 1rem;
+      color: #ddd;
+    }
+
+    /* Testimonials Section */
+    .testimonials-section {
+      background-size: cover;
+      background-position: center;
+      padding: 4rem 0;
+      position: relative;
+    }
+
+    .testimonials-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .testimonials-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-heading {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+
+    .section-heading .subheading {
+      display: inline-block;
+      color: var(--primary-color);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .section-heading h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 1rem;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-quote {
+      font-size: 1.1rem;
+      color: #333;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial-author img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .author-info h4 {
+      margin: 0;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .author-info .position {
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    /* Appointment Section */
+    .appointment-section {
+      padding: 4rem 0;
+      background-color: #f8f9fa;
+    }
+
+    .appointment-form {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .appointment-form h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-submit {
+      background-color: var(--secondary-color);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: #e55a00;
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-section {
+        height: 400px;
+      }
+
+      .section-heading h2 {
+        font-size: 1.8rem;
+      }
+
+      .testimonial-card {
+        margin: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logoeclipse.png" alt="Eclipse Logo">
+        <div class="navbar-brand-text">
+          <span>Cafetería</span>
+          <small>Eclipse</small>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="index.html" class="nav-link active">Inicio</a></li>
+          <li class="nav-item"><a href="menu.html" class="nav-link">Menú</a></li>
+          <li class="nav-item"><a href="services.html" class="nav-link">Servicios</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">Nosotros</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="background-image: url(images/bg_1.jpg);">
+    <div class="hero-content">
+      <span class="subheading">Bienvenido</span>
+      <div class="hero-logo-container">
+        <img src="images/logoeclipse.png" alt="Eclipse Logo" class="hero-logo">
+      </div>
+      <h1 class="mb-4">La mejor experiencia de degustación de café</h1>
+      <p class="mb-4">Todo es posible para el que cree.</p>
+      <a href="menu.html" class="btn btn-hero">Ver menú</a>
+    </div>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="intro-section">
+    <div class="container">
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="info-box">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <h3>0971910267</h3>
+            <p>Un pequeño río llamado Duden pasa por su lugar y suministra.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-box">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Calle cualquiera</h3>
+            <p>203 Calle Falsa, Asunción, PARAGUAY.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-box">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <h3>Horario de atención</h3>
+            <p>Lun-Vie: 7:00 - 19:00 | Sab-Dom: 8:00 - 23:00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="row">
+        <div class="col-md-8 offset-md-2">
+          <div class="booking-form">
+            <h3>Reservar una mesa</h3>
+            <form>
+              <div class="row">
+                <div class="col-md-6">
+                  <input type="text" class="form-control" placeholder="Nombre" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="text" class="form-control" placeholder="Apellido" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <input type="date" class="form-control" placeholder="Fecha" required>
+                </div>
+                <div class="col-md-4">
+                  <input type="time" class="form-control" placeholder="Hora" required>
+                </div>
+                <div class="col-md-4">
+                  <input type="tel" class="form-control" placeholder="Teléfono" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-8">
+                  <textarea class="form-control" rows="2" placeholder="Mensaje"></textarea>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                  <button type="submit" class="btn btn-submit w-100">Reservar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="icon"><i class="fas fa-check-circle"></i></div>
+            <h3>Fácil de pedir</h3>
+            <p>Realiza tu pedido de forma rápida y sencilla.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="icon"><i class="fas fa-truck"></i></div>
+            <h3>Entrega más rápida</h3>
+            <p>Recibe tu pedido en el menor tiempo posible.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="service-card">
+            <div class="icon"><i class="fas fa-coffee"></i></div>
+            <h3>Café de calidad</h3>
+            <p>Los mejores granos de café seleccionados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Counter Section -->
+  <section class="counter-section" style="background-image: url(images/bg_2.jpg);">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3">
+          <div class="counter-item">
+            <div class="icon"><i class="fas fa-store"></i></div>
+            <div class="counter-number" data-target="100">0</div>
+            <div class="counter-label">Sucursales de café</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="counter-item">
+            <div class="icon"><i class="fas fa-award"></i></div>
+            <div class="counter-number" data-target="85">0</div>
+            <div class="counter-label">Número de premios</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="counter-item">
+            <div class="icon"><i class="fas fa-smile"></i></div>
+            <div class="counter-number" data-target="10567">0</div>
+            <div class="counter-label">Clientes felices</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="counter-item">
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <div class="counter-number" data-target="900">0</div>
+            <div class="counter-label">Personal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section" style="background-image: url(images/bg_1.jpg);">
+    <div class="testimonials-content">
+      <div class="container mb-5">
+        <div class="section-heading">
+          <span class="subheading">Testimonios</span>
+          <h2>Opiniones de clientes</h2>
+          
+        </div>
+      </div>
+
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-2 col-md-6">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"El mejor café que he probado, la atención es impecable y el ambiente es perfecto."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Jose Gomez">
+                <div class="author-info">
+                  <h4>Jose Gomez</h4>
+                  <span class="position">Docente</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Un lugar increíble, los precios son justos y el equipo es muy amable y profesional."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Tatiana Rodriguez">
+                <div class="author-info">
+                  <h4>Tatiana Rodriguez</h4>
+                  <span class="position">Influencer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Excelente calidad en cada taza, el servicio es rápido y eficiente. Totalmente recomendado."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="Felix Bogado">
+                <div class="author-info">
+                  <h4>Felix Bogado</h4>
+                  <span class="position">Empresario</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Hermoso espacio, perfecto para trabajar o relajarse. El café es de primera calidad."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" alt="Cristian Peralta">
+                <div class="author-info">
+                  <h4>Cristian Peralta</h4>
+                  <span class="position">Diseñador Gráfico</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Increíble experiencia, la calidez del personal y la excelencia del café son incomparables."</p>
+              <div class="testimonial-author">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop" alt="Alicia Rojas">
+                <div class="author-info">
+                  <h4>Alicia Rojas</h4>
+                  <span class="position">Chef Pastelera</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Section -->
+  <section class="appointment-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 offset-md-3">
+          <div class="appointment-form">
+            <h3>Reservar una mesa</h3>
+            <form>
+              <div class="row">
+                <div class="col-md-6">
+                  <input type="text" class="form-control" placeholder="Nombre" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="text" class="form-control" placeholder="Apellido" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <input type="date" class="form-control" placeholder="Fecha" required>
+                </div>
+                <div class="col-md-4">
+                  <input type="time" class="form-control" placeholder="Hora" required>
+                </div>
+                <div class="col-md-4">
+                  <input type="tel" class="form-control" placeholder="Teléfono" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-8">
+                  <textarea class="form-control" rows="2" placeholder="Mensaje"></textarea>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                  <button type="submit" class="btn btn-submit w-100">Reservar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Counter Animation Script -->
+  <script>
+    function animateCounters() {
+      const counters = document.querySelectorAll('.counter-number');
+      
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            counter.textContent = Math.floor(current).toLocaleString();
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target.toLocaleString();
+          }
+        };
+        
+        updateCounter();
+      });
+    }
+    
+    // Trigger animation when counter section is visible
+    const counterSection = document.querySelector('.counter-section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+    
+    if (counterSection) {
+      observer.observe(counterSection);
+    }
+  </script>
+</body>
+</html>

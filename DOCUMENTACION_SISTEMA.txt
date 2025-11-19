@@ -1,0 +1,338 @@
+================================================================================
+                    DOCUMENTACIÓN DEL SISTEMA - CAFÉ BLEND
+================================================================================
+
+FECHA DE CREACIÓN: 17 de Noviembre de 2025
+VERSIÓN: 3.0
+NOMBRE DEL PROYECTO: Araceli 3.0 - CaféBlend
+
+
+================================================================================
+1. DESCRIPCIÓN DEL SISTEMA
+================================================================================
+
+CaféBlend es un sitio web profesional para una cafetería que ofrece una 
+experiencia completa de navegación y reserva de mesas. El sistema está 
+diseñado como un sitio web responsivo de múltiples páginas que permite a los 
+clientes:
+
+- Explorar la página de inicio con información destacada
+- Consultar el menú de productos
+- Conocer los servicios ofrecidos
+- Obtener información sobre la empresa (Nosotros)
+- Contactar con la cafetería
+- Realizar reservas de mesas
+- Ver testimonios de clientes
+- Acceder a información de ubicación y horarios
+
+El sitio está optimizado para dispositivos móviles, tablets y computadoras 
+de escritorio, proporcionando una experiencia de usuario fluida y atractiva.
+
+
+================================================================================
+2. TECNOLOGÍAS UTILIZADAS
+================================================================================
+
+2.1 FRONTEND - LENGUAJES Y FRAMEWORKS
+------------------------------------
+- HTML5: Estructura semántica del sitio
+- CSS3: Estilos y diseño responsivo
+- JavaScript (jQuery): Interactividad y animaciones
+- SCSS: Preprocesador CSS para estilos avanzados
+
+2.2 FRAMEWORKS Y LIBRERÍAS PRINCIPALES
+--------------------------------------
+- Bootstrap 4: Framework CSS para diseño responsivo y componentes
+- jQuery 3.2.1: Librería JavaScript para manipulación del DOM
+- Owl Carousel: Carrusel de imágenes y contenido
+- Magnific Popup: Galería de imágenes con zoom
+- AOS (Animate On Scroll): Animaciones al hacer scroll
+- Stellar.js: Efecto parallax en fondos
+- Scrollax: Efectos de scroll personalizados
+
+2.3 LIBRERÍAS DE UTILIDAD
+-------------------------
+- Bootstrap Datepicker: Selector de fechas
+- jQuery Timepicker: Selector de horas
+- jQuery Easing: Funciones de animación suave
+- jQuery Waypoints: Detección de elementos en viewport
+- jQuery Animate Number: Animación de números
+
+2.4 ICONOGRAFÍA Y FUENTES
+-------------------------
+- Google Fonts: Poppins, Josefin Sans, Great Vibes
+- Open Iconic Bootstrap: Iconos en SVG
+- Ionicons: Conjunto de iconos
+- Flaticon: Iconos personalizados
+- Icomoon: Fuentes de iconos
+
+2.5 SERVICIOS EXTERNOS
+----------------------
+- Google Maps API: Integración de mapas
+- Google Fonts: Fuentes tipográficas
+
+
+================================================================================
+3. ESTRUCTURA DEL SITIO
+================================================================================
+
+3.1 ESTRUCTURA DE DIRECTORIOS
+-----------------------------
+
+araceli 3.0/
+│
+├── index.html              # Página de inicio
+├── menu.html               # Página del menú
+├── services.html           # Página de servicios
+├── about.html              # Página de nosotros
+├── contact.html            # Página de contacto
+│
+├── css/                    # Estilos compilados
+│   ├── bootstrap/          # Archivos de Bootstrap
+│   ├── animate.css         # Animaciones CSS
+│   ├── aos.css             # Estilos para AOS
+│   ├── bootstrap-datepicker.css
+│   ├── bootstrap.min.css
+│   ├── flaticon.css
+│   ├── icomoon.css
+│   ├── ionicons.min.css
+│   ├── jquery.timepicker.css
+│   ├── magnific-popup.css
+│   ├── open-iconic-bootstrap.min.css
+│   ├── owl.carousel.min.css
+│   ├── owl.theme.default.min.css
+│   └── style.css           # Estilos personalizados principales
+│
+├── js/                     # Archivos JavaScript
+│   ├── jquery.min.js
+│   ├── jquery-migrate-3.0.1.min.js
+│   ├── popper.min.js
+│   ├── bootstrap.min.js
+│   ├── jquery.easing.1.3.js
+│   ├── jquery.waypoints.min.js
+│   ├── jquery.stellar.min.js
+│   ├── owl.carousel.min.js
+│   ├── jquery.magnific-popup.min.js
+│   ├── aos.js
+│   ├── jquery.animateNumber.min.js
+│   ├── bootstrap-datepicker.js
+│   ├── jquery.timepicker.min.js
+│   ├── scrollax.min.js
+│   ├── google-map.js       # Integración de Google Maps
+│   ├── main.js             # Script principal personalizado
+│   └── range.js
+│
+├── scss/                   # Archivos SCSS (preprocesador CSS)
+│   ├── bootstrap/          # Componentes de Bootstrap
+│   └── style.scss          # Estilos personalizados
+│
+├── fonts/                  # Fuentes personalizadas
+│   └── (24 archivos de fuentes)
+│
+├── images/                 # Imágenes del sitio
+│   └── (Carpeta para imágenes)
+│
+└── prepros-6.config        # Configuración de Prepros (compilador)
+
+
+3.2 PÁGINAS DEL SITIO
+---------------------
+
+1. INDEX.HTML (Página de Inicio)
+   - Barra de navegación responsiva
+   - Carrusel de imágenes (Hero Section)
+   - Sección de información de contacto
+   - Formulario de reserva de mesas
+   - Sección de servicios (3 columnas)
+   - Contador de estadísticas animado
+   - Sección de testimonios de clientes
+   - Mapa de ubicación
+   - Formulario de reserva adicional
+
+2. MENU.HTML (Página del Menú)
+   - Navegación consistente
+   - Catálogo de productos/bebidas
+   - Organización por categorías
+
+3. SERVICES.HTML (Página de Servicios)
+   - Descripción de servicios ofrecidos
+   - Detalles de cada servicio
+
+4. ABOUT.HTML (Página de Nosotros)
+   - Historia de la empresa
+   - Información sobre la cafetería
+   - Valores y misión
+
+5. CONTACT.HTML (Página de Contacto)
+   - Formulario de contacto
+   - Información de ubicación
+   - Horarios de atención
+   - Datos de contacto
+
+
+================================================================================
+4. COMPONENTES PRINCIPALES
+================================================================================
+
+4.1 NAVEGACIÓN
+--------------
+- Barra de navegación fija con logo "CaféBlend"
+- Menú responsivo que se colapsa en dispositivos móviles
+- Enlaces a todas las páginas principales
+- Efecto de scroll que cambia el estilo de la navbar
+
+4.2 CARRUSEL (Owl Carousel)
+---------------------------
+- Home Slider: Carrusel de imágenes en la página de inicio
+- Carousel Work: Carrusel de trabajos/productos
+- Transiciones suaves con efectos fadeIn/fadeOut
+- Autoplay habilitado
+
+4.3 FORMULARIOS
+---------------
+- Formulario de reserva de mesas con:
+  * Campos de nombre y apellido
+  * Selector de fecha (Bootstrap Datepicker)
+  * Selector de hora (jQuery Timepicker)
+  * Campo de teléfono
+  * Área de mensaje
+  * Botón de envío
+
+4.4 ANIMACIONES
+---------------
+- AOS (Animate On Scroll): Animaciones al hacer scroll
+- Parallax: Efectos de profundidad en fondos
+- Fade In/Out: Transiciones suaves
+- Contador animado: Números que se animan al llegar a la vista
+
+4.5 GALERÍA
+-----------
+- Magnific Popup: Galerías de imágenes con zoom
+- Soporte para imágenes, videos de YouTube y Vimeo
+- Navegación entre imágenes
+
+4.6 MAPAS
+---------
+- Integración de Google Maps
+- Ubicación de la cafetería visible en el sitio
+
+
+================================================================================
+5. FUNCIONALIDADES PRINCIPALES
+================================================================================
+
+5.1 RESPONSIVIDAD
+-----------------
+- Diseño mobile-first
+- Breakpoints para tablets y desktop
+- Menú hamburguesa en dispositivos móviles
+- Imágenes y componentes adaptativos
+
+5.2 INTERACTIVIDAD
+------------------
+- Navegación suave (smooth scroll)
+- Hover effects en botones y enlaces
+- Animaciones al hacer scroll
+- Carruseles automáticos
+- Formularios interactivos
+
+5.3 OPTIMIZACIÓN
+-----------------
+- Carga de recursos externos (Google Fonts, Google Maps)
+- Minificación de CSS y JavaScript
+- Imágenes optimizadas
+- Loader personalizado durante la carga
+
+5.4 ACCESIBILIDAD
+------------------
+- Estructura HTML semántica
+- Atributos ARIA en elementos interactivos
+- Contraste de colores adecuado
+- Navegación por teclado
+
+
+================================================================================
+6. CONFIGURACIÓN Y HERRAMIENTAS
+================================================================================
+
+6.1 PREPROS
+-----------
+- Compilador de SCSS a CSS
+- Archivo de configuración: prepros-6.config
+- Automatiza la compilación de estilos
+
+6.2 GOOGLE MAPS API
+-------------------
+- API Key: AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s
+- Script: js/google-map.js
+- Integración de mapas interactivos
+
+6.3 FUENTES PERSONALIZADAS
+---------------------------
+- Carpeta fonts/ contiene 24 archivos de fuentes
+- Soporta múltiples formatos (woff, woff2, ttf, etc.)
+
+
+================================================================================
+7. INFORMACIÓN DE CONTACTO DEL SITIO
+================================================================================
+
+Teléfono: 0971910267
+Dirección: 203 Calle Falsa, Asunción, PARAGUAY
+Horarios: 
+  - Lunes a Viernes: 7:00 - 19:00
+  - Sábado - Domingo: 8:00 - 23:00
+
+
+================================================================================
+8. ESTADÍSTICAS MOSTRADAS
+================================================================================
+
+- Sucursales de café: 100
+- Número de premios: 85
+- Clientes felices: 10,567
+- Personal: 900
+
+
+================================================================================
+9. TESTIMONIOS
+================================================================================
+
+El sitio incluye sección de testimonios de clientes con:
+- Comentarios positivos sobre el servicio
+- Fotos de clientes
+- Nombres y profesiones
+- Carrusel de testimonios
+
+
+================================================================================
+10. NOTAS DE DESARROLLO
+================================================================================
+
+- El proyecto utiliza Bootstrap 4 como base del framework
+- jQuery es la librería principal para interactividad
+- SCSS se compila a CSS mediante Prepros
+- Todos los archivos están organizados por tipo (css, js, fonts, images)
+- El sitio es completamente responsivo
+- Soporta navegadores modernos (Chrome, Firefox, Safari, Edge)
+- Las imágenes deben colocarse en la carpeta images/
+
+
+================================================================================
+11. PRÓXIMAS MEJORAS RECOMENDADAS
+================================================================================
+
+- Implementar backend para procesar reservas
+- Agregar sistema de carrito de compras
+- Integrar pasarela de pagos
+- Implementar panel de administración
+- Agregar sistema de comentarios/reseñas
+- Optimizar imágenes para mejor rendimiento
+- Implementar PWA (Progressive Web App)
+- Agregar soporte multiidioma
+- Implementar SEO avanzado
+
+
+================================================================================
+FIN DE DOCUMENTACIÓN
+================================================================================
